@@ -4,12 +4,12 @@ The structure of the files may change depending on the type of sensors installed
 
 To characterize the measurements, it is important to provide metadata, which may or may not be provided in the file headers.
 
-Scientists have been using the NetCDF format since the late 1990s.
+Scientists have been using the [NetCDF](https://www.unidata.ucar.edu/software/netcdf/) format since the late 1990s.
 
-All formats are "self-describing". This means that there is a header that describes the layout of the rest of the file, in particular the data tables with their dimensions, as well as the metadata of the file in the form of name/value attributes. The format is platform independent. The data are stored in binary form, which reduces the file size and speed of access.
+All formats are "self-describing". This means that there is a header that describes the layout of the rest of the file, in particular, the data tables with their dimensions, as well as the metadata of the file in the form of name/value attributes. The format is platform-independent. The data are stored in binary form, which reduces the file size and speed of access.
 
 Full backward compatibility is provided to access older NetCDF files and the use of numerous libraries via the C and Fortran APIs allows NetCDF files to be read and written in the most widely used languages: Python, R, Matlab, Golang, and others.
 
-On ships or research vessels, it is very important to check and control in near real time the quality of the data acquired in order to be able to act quickly in the event of a problem.
+On ships or research vessels, it is very important to check and control in near real-time the quality of the data acquired in order to be able to act quickly in the event of a problem.
 
 For this, we have set up in recent years an information system called [CRDAP](https://forge.ird.fr/us191/crdap) for Cruise Repository for Data Acquisition and Processing. This repository allows you to create all the directories and scripts for processing data acquired at sea during an oceanographic cruise.
