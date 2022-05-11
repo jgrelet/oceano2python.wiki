@@ -1,6 +1,6 @@
-Prenons exemple des données d'une CTD Seabird. A partir des fichiers bruts (.hex, .xmlcon, .btl), après traitement et conversion par la chaine Sbe-dataprocessing, nous allons obtenir un fichier .cnv qui contiendra les informations suivantes:
+Let's take the data from a Seabird CTD as an example. From the raw files (.hex, .xmlcon, .btl), after processing and conversion by the Sbe-dataProcessing chain, we will obtain a .cnv file which will contain the following information:
 
-En entete dans lequel on retrouve les information suivantes:
+In the header in which we find the following information:
 
 ```
 * Sea-Bird SBE 9 Data File:
@@ -61,7 +61,7 @@ En entete dans lequel on retrouve les information suivantes:
         123  61.638981      4.000      3.982    24.0094    24.0086   5.330163 
         779  61.639297      5.000      4.982    24.0072    24.0070   5.329957 
 ```
-Dans un fichier Sippican (profil XBT), on retrouvera:
+In a Sippican file (XBT profile), we will find:
 
 ```
 // This is a MK21 EXPORT DATA FILE  (EDF)
@@ -110,17 +110,17 @@ Depth (m) - Temperature (°C) - Sound Velocity (m/s)
 2.0	22.20	1526.41
 ```
 
-On voit tout de suite, que les entetes sont différents, les formats de la date, position ne sont pas identiques. Que les variables n'ont pas les memes noms, etc....
+We see that the headers are different, the formats of the date, position are not identical. That the variables do not have the same names, etc....
 
-Le principe va consister à d'une part:
+The principle will consist of:
 
-- isoler l'entete des données
-- extraire depuis l'entete les informations utiles pour la station, on utulisera pour cela des expressions régulières (regex)
-- associer le numéro de colonne de chaque variable que l'on souhaite extraite du fichier
+- isolate the data header
+- extract useful information for the station from the header, we will use regular expressions (regex) for this
+- associate the column number of each variable that you want to extract from the file
 
-Pour ce dernier point, on utilisera la convention ROSCOP qui définie environ 300 variables qui sont utilisées en oceanographique, variables qui sont décrites dans un fichier "code_roscop.csv". Dans ce fichier, on retrouvera également la définition des attributs de variable  qui sont utilisés dans les fichiers NetCDF.
+For this last point, we will use the ROSCOP convention which defines about 300 variables which are used in oceanography, variables which are described in a "code_roscop.csv" file. In this file, we will also find the definition of the variable attributes which are used in the NetCDF files.
 
-extrait du fichier config.toml pour extraire les informations de l'entete et les données:
+Extract from config.toml file to extract header information and data:
 
 ```
 [ctd]
