@@ -1,6 +1,6 @@
 Usage:
 
-* CTD:
+## CTD:
 
 ```
 $ python oceano.py data/CTD/cnv/dfr2900?.cnv -i CTD -k PRES DEPTH ETDD TEMP PSAL DOX2 DENS SVEL FLU2 FLU3 TUR3 NAVG
@@ -48,3 +48,79 @@ Writing variable : NAVG
 done...
 ```
 
+## BTL:
+
+```
+python oceano.py data/CTD/btl/fr290*.btl -i BTL -k BOTL PRES DEPTH TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2
+PROFILE
+processing...
+Reading file: data/CTD/btl/fr29001.btl
+Reading file: data/CTD/btl/fr29002.btl
+Reading file: data/CTD/btl/fr29003.btl
+Reading file: data/CTD/btl/fr29004.btl
+Reading file: data/CTD/btl/fr29005.btl
+Reading file: data/CTD/btl/fr29006.btl
+Reading file: data/CTD/btl/fr29007.btl
+Reading file: data/CTD/btl/fr29008.btl
+Reading file: data/CTD/btl/fr29009.btl
+Reading file: data/CTD/btl/fr29010.btl
+Array sizes: 10 x 20
+PIRATA-FR29  THALASSA  IRD  SBE32 standard 24 Niskin bottles  unknown  BOURLES
+00001  02/03/2019 15:20:02  12°29.5700 N  023°20.5600 W  4894.0    20.0   fr29001.btl
+00002  03/03/2019 20:26:29  08°59.9200 N  020°07.0500 W  3603.0    20.0   fr29002.btl
+00003  06/03/2019 22:00:42  00°00.6300 N  009°51.0000 W  5168.0    20.0   fr29003.btl
+00004  07/03/2019 11:31:31  00°00.2800 N  009°50.0100 W  5166.0     5.0   fr29004.btl
+00005  08/03/2019 17:09:40  00°00.0400 N  006°00.0400 W  5012.0    20.0   fr29005.btl
+00006  10/03/2019 16:42:09  00°01.0600 N  000°01.0500 E  4904.9    11.0   fr29006.btl
+00007  11/03/2019 00:52:13  01°00.0700 N  000°00.0100 E  4893.7    20.0   fr29007.btl
+00008  11/03/2019 06:19:27  00°29.9500 N  000°00.0400 E  4902.1    20.0   fr29008.btl
+00009  11/03/2019 11:18:47  00°00.0500 S  000°00.1400 W  4905.0    20.0   fr29009.btl
+00010  11/03/2019 16:54:50  00°29.9100 S  000°00.0900 W  4879.0    20.0   fr29010.btl
+writing header file: ascii/PIRATA-FR29.btl done...
+writing data   file: ascii/PIRATA-FR29_btl done...
+writing netCDF file: netcdf/OS_PIRATA-FR29_BTL.nc
+Writing Global attributes
+Writing variable : PROFILE
+Writing variable : TIME
+Writing variable : LATITUDE
+Writing variable : LONGITUDE
+Writing variable : BATH
+Writing variable : BOTL
+Writing variable : PRES
+Writing variable : DEPTH
+Writing variable : TE01
+Writing variable : TE02
+Writing variable : PSA1
+Writing variable : PSA2
+Writing variable : DO11
+Writing variable : DO12
+Writing variable : DO21
+Writing variable : DO22
+Writing variable : FLU2
+done...
+```
+
+## TSG:
+
+```
+$ python oceano.py data/TSG/COLCOR/*.COLCOR -i TSG -k SSJT SS
+TP SSPS
+TRAJECTORY
+processing...
+Reading file: data/TSG/COLCOR/20190301-103803-TS_COLCOR.COLCOR
+Reading file: data/TSG/COLCOR/20190302-120333-TS_COLCOR.COLCOR
+Reading file: data/TSG/COLCOR/20190303-120333-TS_COLCOR.COLCOR
+Reading file: data/TSG/COLCOR/20190304-120333-TS_COLCOR.COLCOR
+Reading file: data/TSG/COLCOR/20190305-120333-TS_COLCOR.COLCOR
+Array sizes: 1427
+writing file: ascii/PIRATA-FR29.tsg done...
+writing file: ascii/PIRATA-FR29_tsg done...
+writing netCDF file: netcdf/OS_PIRATA-FR29_TSG.nc
+Writing variable : DAYD
+Writing variable : LATITUDE
+Writing variable : LONGITUDE
+Writing variable : SSJT
+Writing variable : SSTP
+Writing variable : SSPS
+Writing Global attributes done...
+```
