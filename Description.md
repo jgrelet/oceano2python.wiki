@@ -1,4 +1,4 @@
-Important fields in the configuration file toml. Use use [regex](https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re) to find pattern matching from sentences in the file.
+Important fields in the configuration file toml. Use use [regex](https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re) to find pattern matching from sentences in the file. See [online](https://regex101.com/) tool.
 
 ```
 [ctd]
