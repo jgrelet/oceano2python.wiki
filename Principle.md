@@ -118,7 +118,7 @@ The principle will consist of:
 - extract useful information for the station from the header, we will use regular expressions (regex) for this
 - associate the column number of each variable that you want to extract from the file
 
-For this last point, we will use the ROSCOP convention which defines about 300 variables which are used in oceanography, variables which are described in a "code_roscop.csv" file. In this file, we will also find the definition of the variable attributes which are used in the NetCDF files.
+For this last point, we will use the ROSCOP convention which defines about 300 variables which are used in oceanography, variables which are described in a [code_roscop.csv](https://github.com/jgrelet/oceano2python/blob/master/code_roscop.csv) file. In this file, we will also find the definition of the variable attributes which are used in the NetCDF files.
 
 Extract from config.toml file to extract header information and data:
 
