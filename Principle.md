@@ -155,4 +155,35 @@ julianOrigin = 1
 	PSAL = 17
 ```
 
+Configuration for Siipica file:
+
+```
+[xbt]
+station = '[CT]\d+_(\d{5})'
+typeInstrument   = "SIPPICAN+"
+instrumentNumber  = "N/A"
+acquisitionSoftware = "WinMK21"
+acquisitionVersion = "2.10.1" 
+processingSoftware = ""
+processingVersion = ""
+dateTimeFormat = "%d/%m/%Y %H:%M:%S"
+type           = "SIPPICAN"
+sn             = "01150"
+title_summary  = "XBT profiles processed during PIRATA-FR29 cruise"
+comment        = "Extract from .edf files"
+
+	[xbt.header]
+	endHeader = '^Depth\s*\(m\)'
+	station = 'Sequence\s*#\s*:\s*(\d*)'
+	TIME = 'Time of Launch\s*[:=]\s*(\d+):(\d+):(\d+)'
+	DATE = 'Date of Launch\s*[:=]\s*(\d+)/(\d+)/(\d+)'
+	DATETIME = 'System UpLoad Time\s*=\s*(\w+)\s+(\d+)\s+(\d+)\s+(\d+):(\d+):(\d+)'
+	LATITUDE = 'Latitude\s*[:=]\s*(\d+)\s+(\d+\.\d+)(\w)'
+	LONGITUDE = 'Longitude\s*[:=]\s*(\d+)\s+(\d+.\d+)(\w)'
+
+	[xbt.split]
+	DEPTH = 0
+	TEMP = 1
+	SVEL = 2	
+```
 
