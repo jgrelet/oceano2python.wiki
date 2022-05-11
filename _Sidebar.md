@@ -2,6 +2,7 @@
 
 * [Introduction](Introduction)
 
+* [Principle](Principle)
+
 * [Description](Description)
 
-* [Principle](Principle)
