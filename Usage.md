@@ -1,6 +1,6 @@
 Usage:
 
-# CTD:
+* CTD:
 
 ```
 $ python oceano.py data/CTD/cnv/dfr2900?.cnv -i CTD -k PRES DEPTH ETDD TEMP PSAL DOX2 DENS SVEL FLU2 FLU3 TUR3 NAVG
