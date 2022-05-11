@@ -6,3 +6,7 @@
 
 * [Description](Description)
 
+* [Usage](Usage)
+
+* [Configuration](Configuration)
+
