@@ -51,7 +51,7 @@ done...
 ## BTL:
 
 ```
-python oceano.py data/CTD/btl/fr290*.btl -i BTL -k BOTL PRES DEPTH TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2
+$ python oceano.py data/CTD/btl/fr290*.btl -i BTL -k BOTL PRES DEPTH TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2
 PROFILE
 processing...
 Reading file: data/CTD/btl/fr29001.btl
@@ -103,8 +103,7 @@ done...
 ## TSG:
 
 ```
-$ python oceano.py data/TSG/COLCOR/*.COLCOR -i TSG -k SSJT SS
-TP SSPS
+$ python oceano.py data/TSG/COLCOR/*.COLCOR -i TSG -k SSJT SSTP SSPS
 TRAJECTORY
 processing...
 Reading file: data/TSG/COLCOR/20190301-103803-TS_COLCOR.COLCOR
