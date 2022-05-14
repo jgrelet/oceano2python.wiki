@@ -1,4 +1,61 @@
-Usage:
+By default, the program uses the configuration file config.toml.
+
+``` bash
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/CTD
+oceano.py data/cnv/dfr320*.cnv -c ../config.toml  -i CTD -k PRES DEPTH ETDD TEMP PSAL DENS SVEL DOX2 FLU2 FLU3 TUR3 NAVG
+oceano.py data/btl/fr320*.btl -c ../config.toml  -i BTL  -k PRES DEPTH TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2
+
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/CELERITE
+oceano.py data/XBT*.edf -c ../config.toml -i XBT -k DEPTH TEMP SVEL
+
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/LADCP
+oceano.py profiles/*.lad -c ../config.toml -i LADCP -k DEPTH EWCT NSCT
+
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/THERMO
+oceano.py data/*.COLCOR -c ../config.toml -i TSG -k SSJT SSTP SSPS
+
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/CASINO
+oceano.py data/*.csv -c ../config.toml -i CASINO -k LATITUDE LONGITUDE BATH SSJT SSTP SSPS
+```
+
+This program read multiple ASCII file, extract physical parameter following ROSCOP codification at the given column, fill arrays, write header file.
+
+``` bash
+$ python oceano.py -h
+usage: 
+python oceano.py data/CTD/cnv/dfr2900[1-3].cnv -i CTD -d
+python oceano.py data/CTD/cnv/dfr2900[1-3].cnv -i CTD -k PRES TEMP PSAL DOX2 DENS
+python oceano.py data/CTD/cnv/dfr29*.cnv -i CTD -d
+python oceano.py data/XBT/T7_0000*.EDF -i XBT -k DEPTH TEMP SVEL
+python oceano.py data/LADCP/*.lad -i LADCP -k DEPTH EWCT NSCT
+python oceano.py data/CTD/btl/fr290*.btl -i BTL -k BOTL PRES DEPTH ETDD TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2        
+
+This program read multiple ASCII file, extract physical parameter following ROSCOP codification at the given column, fill   
+arrays, write header file
+
+positional arguments:
+  files                 ASCII file(s) to parse
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d, --debug           display debug informations
+  --demo [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}]
+                        specify the commande line for instrument, eg CTD, XBT, TSG, LADCP
+  -c CONFIG, --config CONFIG
+                        toml configuration file, (default: config.toml)
+  -i [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}], --instrument [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}]
+                        specify the instrument that produce files, eg CTD, XBT, TSG, LADCP
+  -r [ROSCOP], --roscop [ROSCOP]
+                        specify location and ROSCOP file name, (default: C:\git\Python\oceano2python/code_roscop.csv)       
+  -k KEYS [KEYS ...], --keys KEYS [KEYS ...]
+                        display dictionary for key(s), (default: None)
+  --database            save sqlite3 database in test.db instead of memory
+
+J. Grelet IRD US191 - March 2019 / Feb 2020
+
+  ```
+
+The user must describe in the TOML configuration file the metadata and the structure of the files to be read, see [tests/test.toml](https://github.com/jgrelet/oceano2python/blob/master/tests/test.toml)
 
 ## CTD:
 
