@@ -3,8 +3,6 @@
 * [Introduction](Introduction)
 
 * [Installation](Installation)
-   * [Prequisites](Prequisites)
-   * [Configuration](Configuration)
 
 * [Principle](Principle)
 
