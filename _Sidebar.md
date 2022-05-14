@@ -4,7 +4,8 @@
 
 * [Installation](Installation)
 
-** [Prequisites](Prequisites)
+   * [Prequisites](Prequisites)
+   * [Configuration](Configuration)
 
 * [Principle](Principle)
 
