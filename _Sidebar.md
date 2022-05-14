@@ -2,6 +2,10 @@
 
 * [Introduction](Introduction)
 
+* [Installation](Installation)
+
+** [Prequisites](Prequisites)
+
 * [Principle](Principle)
 
 * [Description](Description)
