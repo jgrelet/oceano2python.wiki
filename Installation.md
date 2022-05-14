@@ -1,1 +1,94 @@
-This program works on both Linux and Windows, but if you are on Windows, it is strongly recommended that you install [WSL](Windows Subsystem for Linux) and [CRDAP](https://forge.ird.fr/us191/crdap) (Cruise Repository for Data Acquisition and Processing) in order to be able to use the aliases defined in the cruise initialization file, which is located in local/etc/skel
+This program works on both Linux and Windows, but if you are on Windows, it is strongly recommended that you install [WSL](Windows Subsystem for Linux) and [CRDAP](https://forge.ird.fr/us191/crdap) (Cruise Repository for Data Acquisition and Processing) in order to be able to use the aliases defined in the cruise initialization file, which is located in local/etc/skel.
+
+## Prequisites
+
+You must install the following tools:
+
+- Visual Studio Code (<https://code.visualstudio.com/>)
+- Git (<https://git-scm.com/downloads>)
+- miniconda3 (<https://docs.conda.io/en/latest/miniconda.html>)
+
+### For Windows
+
+- chocolatey (<https://chocolatey.org/install>) and install GNU Make package (<https://community.chocolatey.org/packages/make>)
+
+## Installation from scratch with conda
+
+The program works under Windows (terminal) or Git bash as well as under Linux. It is recommended to install miniconda and to create a virtual environment oceano2python.
+
+``` bash
+conda create -n oceano2python python=3.9
+conda activate oceano2python
+conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pysimplegui
+pip install julian notanorm
+```
+
+## Installation based on an YAML environment file
+
+``` bash
+conda env create -f environment.yml -n <new_env_name>
+```
+
+example:
+
+``` bash
+conda env create -f environment-windows.yml -n oceano2python
+```
+
+## Clone the project
+
+Change the current working directory to the location where you want the cloned directory.
+
+``` bash
+git clone https://github.com/jgrelet/oceano2python.git 
+```
+
+## Export your environment
+
+Duplicate your environment on another machine, just export it to a YAML file, replace "OS" with linux or windows:
+
+``` bash
+conda env export --no-builds > environment-<OS>.yml
+```
+
+## Configuration
+
+As the project consists of several files (modules), it is necessary to define the access path to the program in the environment variables PYTHONPATH and PATH.
+For example, under Linux:
+
+### Update your PATH in your ~/.profile
+
+``` bash
+ if [ -d "/mnt/c/git/Python/oceano2python" ] ; then
+    PATH="/mnt/c/git/Python/oceano2python:$PATH"
+fi
+```
+
+### Add this line in your ~/.bashrc
+
+``` bash
+export $PYTHONPATH = /mnt/c/git/Python/oceano2python
+```
+
+## Build and run
+
+To build, run tests, build (compiled version), test examples (CTD/XBT), with GUI, you can use make:
+
+``` bash
+make test
+make build
+make ctd
+make xbt
+make ladcp
+make btl
+make tsg
+make casino
+make ctd OPT=-g   
+make ctd OPT=-d
+```
+
+or:
+
+``` bash
+make all
+```
