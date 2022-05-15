@@ -1,3 +1,14 @@
+The data can be sorted into three categories:
+
+- Profiles
+- Trajectories
+- Time series
+
+In the profile category, we have the Seabird CTD and carousel data, CTD RBR, SIPPICAN bathythermograph, LADCP acoustic Doppler current profiler.
+The ADCP hull data are considered as profile data.
+
+The trajectory data correspond to the data acquired by the vessel during its voyage: Thermosalinograph for salinity and surface temperature, and meteorological data.
+
 Let's take the data from a Seabird CTD as an example. From the raw files (.hex, .xmlcon, .btl), after processing and conversion by the Sbe-dataProcessing chain, we will obtain a .cnv file which will contain the following information:
 
 In the header in which we find the following information:
