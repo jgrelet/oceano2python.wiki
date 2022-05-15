@@ -1,4 +1,6 @@
-Important fields in the configuration file toml. Use use [regex](https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re) to find pattern matching from sentences in the file. See [online](https://regex101.com/) tool.
+Description of important fields in the toml configuration file. We use [regex](https://fr.wikipedia.org/wiki/Expression_r%C3%A9guli%C3%A8re) to find pattern matches from the sentences in the file. 
+Before using a regular expression, it is advisable to test it to see if it gives the expected result.
+You can use the  [online](https://regex101.com/) or the regex-coach program.
 
 ## Station or profile number:
 
@@ -7,6 +9,8 @@ Important fields in the configuration file toml. Use use [regex](https://fr.wiki
 # extract profile/station number from fileName
 station = 'fr29(\d{3})'
 ```
+
+![image](https://user-images.githubusercontent.com/1359799/168453437-11d542ec-7eff-493e-8a76-a9fda6c57436.png)
 
 If present in the table (or dictionary) [ctd], the station number will be extracted from the filename.
 Here, for fr29001.cnv, the station number will be = 1
