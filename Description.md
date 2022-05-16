@@ -2,7 +2,9 @@ Description of important fields in the toml configuration file. We use [regex](h
 Before using a regular expression, it is advisable to test it to see if it gives the expected result.
 You can use the  [online](https://regex101.com/) or the regex-coach program.
 
-## Station or profile number:
+## Get station or profile number
+
+### Seabird CTD file
 
 ```
 [ctd]
@@ -34,6 +36,20 @@ If present and/or in the [ctd.header] table, the station number will be extracte
 ** Operator: JG
 ** Comments:
 ```
+### Sippican files
+
+The file name for Sippican files can be:
+
+T7_00001.edf
+T4_00002.edf
+C4_00003.edf
+DB_00004.edf
+...
+
+The following regex match every cases:
+[CT]\d{1}_(\d{5})|DB_(\d{5})
+
+![image](https://user-images.githubusercontent.com/1359799/168600505-4bbc2002-bd90-4163-8ee0-959daa1a29ba.png)
 
 ## Encoding
 
@@ -42,9 +58,12 @@ Extracting a position containing the degree character "°" may not work dependin
 ```bash
 $ file fr2900201.txt
 fr2900201.txt: UTF-8 Unicode text, with CRLF line terminators
+
 $ file dfr29001.cnv
 dfr29001.cnv: exported SGML document, ISO-8859 text
 ```
+
+These files use a different encoding, the default is ISO-8859 but you can specify encoding = "utf-8"
 
 ```
 [rbr]
