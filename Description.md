@@ -40,10 +40,10 @@ If present and/or in the [ctd.header] table, the station number will be extracte
 
 The file name for Sippican files can be:
 
-T7_00001.edf
-T4_00002.edf
-C4_00003.edf
-DB_00004.edf
+-T7_00001.edf
+-T4_00002.edf
+-C4_00003.edf
+-DB_00004.edf
 ...
 
 The following regex match every cases:
