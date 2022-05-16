@@ -4,13 +4,18 @@ This program works on both Linux and Windows, but if you are on Windows, it is s
 
 You must install the following tools:
 
-- Visual Studio Code (<https://code.visualstudio.com/>)
 - Git (<https://git-scm.com/downloads>)
 - miniconda3 (<https://docs.conda.io/en/latest/miniconda.html>)
 
 ### For Windows
 
 - chocolatey (<https://chocolatey.org/install>) and install GNU Make package (<https://community.chocolatey.org/packages/make>)
+
+### Programing
+
+If you want to modify the source code, Visual Studio Code is a code tool for you:
+
+- Visual Studio Code (<https://code.visualstudio.com/>)
 
 ## Installation from scratch with conda
 
