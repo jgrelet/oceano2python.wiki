@@ -40,14 +40,18 @@ If present and/or in the [ctd.header] table, the station number will be extracte
 
 The file name for Sippican files can be:
 
--T7_00001.edf
--T4_00002.edf
--C4_00003.edf
--DB_00004.edf
-...
+- T7_00001.edf
+- T4_00002.edf
+- C4_00003.edf
+- DB_00004.edf
+- ...
 
 The following regex match every cases:
-[CT]\d{1}_(\d{5})|DB_(\d{5})
+
+```
+[xbt]
+station = '[CT]\d{1}_(\d{5})|DB_(\d{5})'
+```
 
 ![image](https://user-images.githubusercontent.com/1359799/168600505-4bbc2002-bd90-4163-8ee0-959daa1a29ba.png)
 
