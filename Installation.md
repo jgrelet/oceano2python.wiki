@@ -79,7 +79,7 @@ and restart your shell.
 
 ## Build and run
 
-To build, run tests, build (compiled version), test examples (CTD/XBT), with GUI, you can use make:
+To build, run tests, build (compiled version), test examples (CTD/XBT), you can use make:
 
 ``` bash
 make test
@@ -90,7 +90,6 @@ make ladcp
 make btl
 make tsg
 make casino
-make ctd OPT=-g   
 make ctd OPT=-d
 ```
 
