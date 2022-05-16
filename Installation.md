@@ -72,8 +72,10 @@ fi
 ### Add this line in your ~/.bashrc
 
 ``` bash
-export $PYTHONPATH = /mnt/c/git/Python/oceano2python
+export PYTHONPATH = /mnt/c/git/Python/oceano2python
 ```
+
+and restart your shell.
 
 ## Build and run
 
