@@ -1,4 +1,4 @@
-This program works on both Linux and Windows, but if you are on Windows, it is strongly recommended that you install [WSL](Windows Subsystem for Linux) and [CRDAP](https://forge.ird.fr/us191/crdap) (Cruise Repository for Data Acquisition and Processing) in order to be able to use the aliases defined in the cruise initialization file, which is located in local/etc/skel.
+This program works on both Linux and Windows, but if you are on Windows, it is strongly recommended that you install [WSL](https://us191.ird.fr/spip.php?article77) (Windows Subsystem for Linux) and [CRDAP](https://forge.ird.fr/us191/crdap) (Cruise Repository for Data Acquisition and Processing) in order to be able to use the aliases defined in the cruise initialization file, which is located in local/etc/skel.
 
 ## Prequisites
 
