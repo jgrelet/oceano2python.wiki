@@ -14,7 +14,7 @@ It is possible to save this file in JSON format which is easier to read with the
 ```bash
 cd roscop
 python excel2json.py 
-```
+
 
    "PSA1": {
         "types": "float32",
@@ -28,4 +28,4 @@ python excel2json.py
         "_FillValue": 1e+36,
         "resolution": 0.001
     },
-
+```
