@@ -2,6 +2,7 @@
 The configuration file is in the format [TOML](https://toml.io/en/).
 
 The capitalized variables are mandatory and necessary to correctly decode the information and create the NetCDF file.
+
 When date and time are not available on a single line, variable DATETIME, this one will be automatically calculated from the date (variable DATE) and the time (variable TIME) by possibly using the format defined by dateTimeFormat when it is not standard.
 
 ```
