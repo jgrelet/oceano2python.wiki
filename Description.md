@@ -50,10 +50,10 @@ The following regex match every cases:
 
 ```
 [xbt]
-station = '[CT]\d{1}_(\d{5})'
+station = '.{2}_(\d{5})'
 ```
 
-![image](https://user-images.githubusercontent.com/1359799/168605162-e30988d4-27f0-4ab6-82d8-cf4c5e498581.png)
+![image](https://user-images.githubusercontent.com/1359799/189328943-f4ff5bf6-9866-4400-95c3-6550534f64c7.png)
 
 ## Encoding
 
