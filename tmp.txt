@@ -1,0 +1,10 @@
+The data can be sorted into three categories:
+
+- Profiles
+- Trajectories
+- Time series
+
+Dans la catégorie profils, nous avons les données de CTD et carousel Seabird, RBR, SIPPICAN, LADCP.
+Les données acoustique, ADCP de coque sont considérée comme des données de profils
+
+Les données de trajectoires concernent les données acquises navire en route: Thermosalinographe pour la salinté et température de surface, les données météorologiques

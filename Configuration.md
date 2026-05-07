@@ -1,310 +1,362 @@
+The configuration file is written in [TOML](https://toml.io/en/).
 
-The configuration file is in the format [TOML](https://toml.io/en/).
+This page gives not only examples, but also the practical grammar expected by `oceano.py` when it parses a configuration file.
 
 The capitalized variables are mandatory and necessary to correctly decode the information and create the NetCDF file.
 
-When date and time are not available on a single line, variable DATETIME, this one will be automatically calculated from the date (variable DATE) and the time (variable TIME) by possibly using the format defined by dateTimeFormat when it is not standard.
+When date and time are not available on a single line, variable `DATETIME` will be automatically calculated from the date (variable `DATE`) and the time (variable `TIME`) by possibly using the format defined by `dateTimeFormat` when it is not standard.
 
-```
+## General structure
+
+A configuration file usually contains:
+
+- one `[global]` section
+- one `[cruise]` section
+- one section per instrument, for example `[ctd]`, `[btl]`, `[xbt]`, `[ladcp]`, `[rbr]`, `[mvp]`, `[colcor]`, `[tsg]`, `[casino]`
+- nested subsections such as `[ctd.header]`, `[ctd.split]`, `[colcor.format]`
+
+The parser does not use a formal schema language, but it expects a stable naming convention:
+
+- `[instrument]` contains metadata and parsing options
+- `[instrument.header]` contains regular expressions used to extract metadata from headers or text lines
+- `[instrument.format]` is used mainly for trajectory-like formats where date/time/position are parsed from data lines
+- `[instrument.split]` maps variable names to zero-based column indices in the data table
+
+## Minimal grammar by section
+
+### `[global]`
+
+This section defines application-wide behavior.
+
+Common keys are:
+
+- `codeRoscop`: path to the ROSCOP/CF variable dictionary
+- `defaultEncoding`: default file encoding
+- `ASCII`, `NETCDF`, `odv`: output directories; if empty, the corresponding writer is skipped
+- `title`, `history`, `institution`, `source`, `comment`, `references`: metadata reused by outputs
+
+Typical example:
+
+```toml
 [global]
-author         = "jgrelet IRD March 2019 PIRATA-FR29 cruise"
-codeRoscop     = 'code_roscop.csv'
-roscopSeparator = ','
+author = "jgrelet IRD March 2019 PIRATA-FR29 cruise"
+codeRoscop = "code_roscop.csv"
 defaultEncoding = "ISO-8859-1"
-#defaultEncoding = "utf-8"
-ASCII          = "ascii"
-NETCDF         = "netcdf"
-odv            = "odv"
-title		   = ''
-history		   = ''
-institution    = 'IRD'
-source         = ''
-comment        = ''
-references     = ''
+ASCII = "ascii"
+NETCDF = "netcdf"
+odv = "odv"
+title = ""
+history = ""
+institution = "IRD"
+source = ""
+comment = ""
+references = ""
+```
 
+### `[cruise]`
+
+This section defines cruise metadata shared by every output.
+
+Important keys:
+
+- `CYCLEMESURE`
+- `PLATEFORME`
+- `INSTITUTE`
+- `TIMEZONE`
+- `PI`
+- `CREATOR`
+
+Typical example:
+
+```toml
 [cruise]
-CYCLEMESURE    = "PIRATA-FR29"
-PLATEFORME     = "THALASSA"
-callsign       = "FNFP"
-INSTITUTE      = "IRD"
-TIMEZONE       = "GMT"
-BEGINDATE      = "01/03/2019"
-ENDDATE        = "04/04/2019"
-PI             = "BOURLES"
-CREATOR        = "Jacques.Grelet@ird.fr"
+CYCLEMESURE = "PIRATA-FR29"
+PLATEFORME = "THALASSA"
+INSTITUTE = "IRD"
+TIMEZONE = "GMT"
+PI = "BOURLES"
+CREATOR = "Jacques.Grelet@ird.fr"
+```
 
+### `[instrument]`
+
+This section contains metadata and parsing options specific to one instrument family.
+
+Frequently used keys:
+
+- `station`: regular expression used to extract a station/profile identifier from the file name
+- `typeInstrument`
+- `instrumentNumber`
+- `dateTimeFormat`: Python `datetime.strptime` format string
+- `separator`: column separator for data lines
+- `encoding`: override of the global encoding
+- `julianOrigin`: origin used when the instrument stores Julian day values starting at `1` instead of `0`
+- `skipLineWith`: marker used to ignore lines in some tabular formats
+
+Example:
+
+```toml
 [ctd]
-# extract profile/station number from fileName
-station = 'fr29(\d{3})'
-titleSummary  = "CTD profiles processed during PIRATA-FR29 cruise"
-typeInstrument   = "SBE911+"
-instrumentNumber  = "09P1263"
+station = "fr29(\\d{3})"
+typeInstrument = "SBE911+"
+instrumentNumber = "09P1263"
 dateTimeFormat = "%d/%b/%Y %H:%M:%S"
 julianOrigin = 1
+```
 
-	[ctd.header]
-	isHeader = '^[*#]+\s+'
-	endHeader = '^[*]END[*]'
-	station = 'Station\s*:\s*\D*(\d*)'
-	DATETIME = 'System UpLoad Time\s*=\s*(\w+)\s+(\d+)\s+(\d+)\s+(\d+):(\d+):(\d+)'
-	LATITUDE = 'NMEA\s+Latitude\s*[:=]\s*(\d+)\s+(\d+\.\d+)\s+(\w)'
-	LONGITUDE = 'NMEA\s+Longitude\s*[:=]\s*(\d+)\s+(\d+.\d+)\s+(\w)'
-	DATE = 'Date\s*:\s*(\d+)/(\d+)/(\d+)'
-	TIME = '[Heure|Hour]\s*:\s*(\d+)[:hH](\d+):(\d+)'
-	BATH = 'Bottom Depth\s*:\s*(\d*\.?\d+?)\s*\S*'
-	operator = 'Operator\s*:\s*(.*)'
-	type = 'Type\s*:\s*(.*)'
+## Header grammar
 
-	[ctd.split]
-	# column start at 0
-	# SCAN = 0
-	ETDD = 1
-	PRES = 2
-	DEPTH = 3
-	TEMP = 4
-	PSAL = 17
-	DENS = 19
-	SVEL = 21
-	DOX2 = 15
-	FLU2 = 13
-	FLU3 = 14
-	TUR3 = 12
-	NAVG = 23
+The section `[instrument.header]` is a dictionary of named regular expressions.
 
-	[ctdAll.split]
-	ETDD = 1
-	PRES = 2
-	DEPTH = 3
-	TE01 = 4
-	TE02 = 5
-	CND1 = 6
-	CND2 = 7
-	DOV1 = 8
-	DOV2 = 9
-	DVT1 = 10
-	DVT2 = 11
-	TUR3 = 12
-	FLU2 = 13
-	FLU3 = 14
-	DO12 = 15
-	DO22 = 16
-	PSA1 = 17
-	PSA2 = 18
-	DEN1 = 19
-	DEN2 = 20
-	SVEL = 21
-	NAVG = 23
+The parser does not interpret all names in the same way. Some names are special and trigger specific behavior:
 
+- `isHeader`: identifies lines that belong to the header
+- `endHeader`: identifies the transition from header to data
+- `station`: extracts the station/profile identifier
+- `DATETIME`: extracts a complete date-time from one expression
+- `DATE`: extracts a date
+- `TIME`: extracts a time
+- `LATITUDE`: extracts latitude
+- `LONGITUDE`: extracts longitude
+- `BATH`: extracts bottom depth
 
-[btl]
-station = 'fr29(\d{3})'
-typeInstrument           = "SBE32 standard 24 Niskin bottles"
-instrumentNumber         = "unknown"
-titleSummary   = "Water sample during PIRATA-FR32 cruise with 22 levels"
-comment        = "CTD bottles water sampling with temperature, salinity and oxygen from primary and secondary sensors"
-dateTimeFormat = "%d/%b/%Y %H:%M:%S"
-julianOrigin = 1
-skipLineWith = "(sdev)"
+Example:
 
-	[btl.header]
-	endHeader = '^\s+Position\s+Time\s+$'
-	station = 'Station\s*:\s*\D*(\d*)'
-	DATETIME = 'System UpLoad Time\s*=\s*(\w+)\s+(\d+)\s+(\d+)\s+(\d+):(\d+):(\d+)'
-	LATITUDE = 'NMEA\s+Latitude\s*[:=]\s*(\d+)\s+(\d+\.\d+)\s+(\w)'
-	LONGITUDE = 'NMEA\s+Longitude\s*[:=]\s*(\d+)\s+(\d+.\d+)\s+(\w)'
-	DATE = 'Date\s*:\s*(\d+)/(\d+)/(\d+)'
-	TIME = '[Heure|Hour]\s*:\s*(\d+)[:hH](\d+):(\d+)'
-	BATH = 'Bottom Depth\s*:\s*(\d*\.?\d+?)\s*\S*'
-	operator = 'Operator\s*:\s*(.*)'
-	type = 'Type\s*:\s*(.*)'
+```toml
+[ctd.header]
+isHeader = "^[*#]+\\s+"
+endHeader = "^[*]END[*]"
+station = "Station\\s*:\\s*\\D*(\\d*)"
+DATETIME = "System UpLoad Time\\s*=\\s*(\\w+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+):(\\d+):(\\d+)"
+LATITUDE = "NMEA\\s+Latitude\\s*[:=]\\s*(\\d+)\\s+(\\d+\\.\\d+)\\s+(\\w)"
+LONGITUDE = "NMEA\\s+Longitude\\s*[:=]\\s*(\\d+)\\s+(\\d+.\\d+)\\s+(\\w)"
+DATE = "Date\\s*:\\s*(\\d+)/(\\d+)/(\\d+)"
+TIME = "[Heure|Hour]\\s*:\\s*(\\d+)[:hH](\\d+):(\\d+)"
+BATH = "Bottom Depth\\s*:\\s*(\\d*\\.?\\d+?)\\s*\\S*"
+```
 
-	[btl.split]
-	BOTL = 0
-	PSA1 = 4
-	PSA2 = 5
-	DO11 = 6
-	DO12 = 7
-	DO21 = 8
-	DO22 = 9
-	Potemp090C = 10
-	Potemp190C = 11
-	ETDD = 12
-	PRES = 13
-	DEPTH = 14
-	TE01 = 15
-	TE02 = 16
-	CND1 = 17
-	CND2 = 18
-	DOV1 = 19
-	DOV2 = 20
-	DVT1 = 21
-	DVT2 = 22
-	TUR3 = 23
-	FLU2 = 24
+## Regular-expression conventions
 
+The most important point is not only to match a line, but to return the captured groups in the order expected by the code.
 
-[sbe35]
-typeInstrument           = "SBE35 high precision realtime thermometer"
-instrumentNumber         = 102
+### Date and time
 
+`DATETIME` generally returns six groups:
 
-    [sbe35.header]
-	endHeader = '^dd\d+,\d+$'
-	#station = '^[*]\s+FileName\s+=\s+(.*)$'
-    station = '^[*]+\s+Station:(\d+)$'
+- textual month, day, year, hour, minute, second
 
-	[sb35.split]
-	BOTL = 0
-	TE35 = 16
+Example:
 
-[xbt]
-station = '[CT]\d+_(\d{5})'
-typeInstrument   = "SIPPICAN+"
-instrumentNumber  = "N/A"
-acquisitionSoftware = "WinMK21"
-acquisitionVersion = "2.10.1" 
-processingSoftware = ""
-processingVersion = ""
-dateTimeFormat = "%d/%m/%Y %H:%M:%S"
-type           = "SIPPICAN"
-sn             = "01150"
-title_summary  = "XBT profiles processed during PIRATA-FR29 cruise"
-comment        = "Extract from .edf files"
+```toml
+DATETIME = "System UpLoad Time\\s*=\\s*(\\w+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+):(\\d+):(\\d+)"
+```
 
-	[xbt.header]
-	endHeader = '^Depth\s*\(m\)'
-	station = 'Sequence\s*#\s*:\s*(\d*)'
-	TIME = 'Time of Launch\s*[:=]\s*(\d+):(\d+):(\d+)'
-	DATE = 'Date of Launch\s*[:=]\s*(\d+)/(\d+)/(\d+)'
-	DATETIME = 'System UpLoad Time\s*=\s*(\w+)\s+(\d+)\s+(\d+)\s+(\d+):(\d+):(\d+)'
-	LATITUDE = 'Latitude\s*[:=]\s*(\d+)\s+(\d+\.\d+)(\w)'
-	LONGITUDE = 'Longitude\s*[:=]\s*(\d+)\s+(\d+.\d+)(\w)'
+`DATE` returns three groups. The order depends on the file format:
 
-	[xbt.split]
-	DEPTH = 0
-	TEMP = 1
-	SVEL = 2	
+- most profile-like formats use month/day/year or day/month/year, combined with `dateTimeFormat`
+- some trajectory-like formats use year-month-day
 
+Examples:
 
-[ladcp]
-station = 'fr29(\d{3})'
-typeInstrument   = "LADCP WH150/WH300"
-instrumentNumber  = "24543/24085"
-acquisitionSoftware = "BBTALK"
-acquisitionVersion = 3.04
-processingSoftware = "MATLAB-VISBECK"
-processingVersion = "10.16.2"
-title_summary  = "IFM-GEOMAR/LDEO Matlab LADCP-Processing system adapted by FM/PR/JG"
-comment        = "Extract from .lad files"
+```toml
+DATE = "Date\\s*:\\s*(\\d+)/(\\d+)/(\\d+)"
+DATE = "(\\d+)-(\\d+)-(\\d+)"
+```
 
-	[ladcp.header]
-	station = 'fr29(\d*)'
-	endHeader = 'Columns'
-	DATE = 'Date\s*=\s*(\d+)/(\d+)/(\d+)'
-	TIME = 'Start_Time\s*=\s*(\d+)[:hH](\d+):(\d+)'
-	LATITUDE = 'Latitude\s*[:=]\s*([-+]?\d+\.\d+)'
-	LONGITUDE = 'Longitude\s*[:=]\s*([-]?\d+.\d+)'
+`TIME` usually returns:
 
-	[ladcp.split]
-	DEPTH = 0
-	EWCT = 1
-	NSCT = 2
-	
+- hour, minute, second
+
+Example:
+
+```toml
+TIME = "(\\d+):(\\d+):(\\d+)"
+```
+
+### Latitude and longitude
+
+Three main grammars are supported by the current parser:
+
+1. Degrees + decimal minutes + hemisphere at the end
+
+```toml
+LATITUDE = "(\\d+)\\s+(\\d+\\.\\d+)\\s+(\\w)"
+LONGITUDE = "(\\d+)\\s+(\\d+\\.\\d+)\\s+(\\w)"
+```
+
+Captured groups:
+
+- degrees
+- minutes
+- hemisphere
+
+2. Hemisphere first, then degrees and decimal minutes
+
+```toml
+LATITUDE = "([NS]),(\\d+),(\\d+\\.\\d+)"
+LONGITUDE = "([EW]),(\\d+),(\\d+\\.\\d+)"
+```
+
+Captured groups:
+
+- hemisphere
+- degrees
+- minutes
+
+3. Signed decimal coordinates
+
+```toml
+LATITUDE = "Latitude\\s*[:=]\\s*([-+]?\\d+\\.\\d+)"
+LONGITUDE = "Longitude\\s*[:=]\\s*([-]?\\d+\\.\\d+)"
+```
+
+Captured groups:
+
+- signed decimal value
+
+Decimal commas are also accepted in some trajectory-like formats:
+
+```toml
+LATITUDE = "([NS]) (\\d+)° (\\d+\\,\\d+)"
+LONGITUDE = "([EW]) (\\d+)° (\\d+\\,\\d+)"
+```
+
+## Split grammar
+
+`[instrument.split]` maps variable names to columns in the data table.
+
+Important rule:
+
+- column numbering starts at `0`
+
+Example:
+
+```toml
+[ctd.split]
+ETDD = 1
+PRES = 2
+DEPTH = 3
+TEMP = 4
+PSAL = 17
+DENS = 19
+SVEL = 21
+DOX2 = 15
+FLU2 = 13
+FLU3 = 14
+TUR3 = 12
+NAVG = 23
+```
+
+The keys used in `[instrument.split]` must be compatible with:
+
+- the names requested on the command line with `-k`
+- the variable definitions present in `code_roscop.csv`
+
+## Optional parsing keys
+
+Some keys are optional but useful depending on the instrument:
+
+- `separator`: for CSV, tab-separated, or custom delimited data
+- `encoding`: for example `utf-8` or `ISO-8859-1`
+- `julianOrigin`: useful when the instrument stores Julian day values starting at `1`
+- `skipLineWith`: skip table rows containing a specific marker
+
+Examples:
+
+```toml
 [rbr]
-station = 'fr29(\d{5})'
 separator = ","
 encoding = "utf-8"
-typeInstrument   = "RBR CTD Concerto"
-instrumentNumber  = ""
-title_summary  = "Data extract from RBR CTD Concerto"
-comment   = "Extract from .txt files"
-
-	[rbr.header]
-	#09/04/2017 21:33:07 08°50.75848 S  034°43.69047 W 1143.4
-	endHeader = 'Time'
-	DATETIME = '(\d+)/(\d+)/(\d+)\s+(\d+):(\d+):(\d+)'
-	LATITUDE = '(\d+)\D(\d+\.\d+)\s+([NS])'
-	LONGITUDE = '(\d+)\D(\d+\.\d+)\s+([EW])'
-	#BATH = '[EW]\s+(\d+\.\d+)'
-
-	[rbr.split]
-	#Time,Conductivity,Temperature,Pressure,Chlorophyll a,Sea pressure,Depth,Salinity,Speed of sound,Specific conductivity,Density anomaly
-	#DATETIME = 0
-	TEMP = 2
-	PRES = 3
-	FLU2 = 4
-	DEPTH = 6
-	PSAL = 7
-	SVEL = 8
-	DENS = 10
-
-[tsg]
-separator = ","
-typeInstrument   = "SBE21"
-instrumentNumber  = "3199"
-acquisitionSoftware = "COLCOR"
-acquisitionVersion = ""
-processingSoftware = ""
-processingVersion = ""
-calDate        = "14/01/2019" 
-externalType   = "SBE3S"
-externalSn     = 4074
-externalCalDate = "16/01/2018"
-depth_intake   = 4
-title_summary  = "Thermosalinograph data acquired with Seabird SBE21 instrument and reduce with THECSAS/COLCOR"
-comment        = "Extract from .colcor files"
-
-	[tsg.header]
-	isHeader = '^#'
-	isData = 'PIFM,TSCOR'
-
-	[tsg.format]
-	TIME = '(\d+):(\d+):(\d+)'
-	DATE = '(\d+)/(\d+)/(\d+)'
-	LATITUDE = '([NS]),(\d+),(\d+\.\d+)'
-	LONGITUDE = '([EW]),(\d+),(\d+\.\d+)'
-
-	[tsg.split]
-	SSJT = 18
-	SSTP = 19
-	SSPS = 21
-
-[casino]
-separator = "	"
-acquisitionSoftware = "CASINO"
-acquisitionVersion = ""
-processingSoftware = ""
-processingVersion = ""
-title_summary  = "Raw data extract from CASINO software, sample interval 30 secondes"
-comment        = "Extract from .csv files"
-#dateTimeFormat = "%d/%b/%Y %H:%M:%S"
-
-	[casino.header]
-	isHeader = '^#'
-	isData = 'ACQAUTO'
-
-	[casino.format]
-	TIME = '(\d+):(\d+):(\d+)'
-	DATE = '(\d+)/(\d+)/(\d+)'
-
-	[casino.split]
-	LATITUDE = 2
-	LONGITUDE = 3
-	BATH = 35
-	SSTP = 94
-	SSJT = 95
-	SSPS = 96
-	WMSP = 65
-	WDIR = 64
-	DRYT = 66
-	RELH = 68
 ```
 
+```toml
+[btl]
+julianOrigin = 1
+skipLineWith = "(sdev)"
+```
 
+## Practical design rules
 
+When creating or adjusting a TOML file, the most useful workflow is:
 
+1. Identify the metadata lines you need from the source file header.
+2. Write one regex per metadata field in `[instrument.header]` or `[instrument.format]`.
+3. Check the order of the captured groups carefully.
+4. Identify the tabular data columns.
+5. Map each selected variable to a zero-based index in `[instrument.split]`.
+6. Verify that every variable name exists in `code_roscop.csv`.
+7. Run a small command on one file first before launching a full workflow.
 
+## Typical examples
 
+### CTD profile
 
+```toml
+[ctd]
+station = "fr29(\\d{3})"
+typeInstrument = "SBE911+"
+instrumentNumber = "09P1263"
+dateTimeFormat = "%d/%b/%Y %H:%M:%S"
+julianOrigin = 1
 
+[ctd.header]
+isHeader = "^[*#]+\\s+"
+endHeader = "^[*]END[*]"
+station = "Station\\s*:\\s*\\D*(\\d*)"
+DATETIME = "System UpLoad Time\\s*=\\s*(\\w+)\\s+(\\d+)\\s+(\\d+)\\s+(\\d+):(\\d+):(\\d+)"
+LATITUDE = "NMEA\\s+Latitude\\s*[:=]\\s*(\\d+)\\s+(\\d+\\.\\d+)\\s+(\\w)"
+LONGITUDE = "NMEA\\s+Longitude\\s*[:=]\\s*(\\d+)\\s+(\\d+.\\d+)\\s+(\\w)"
+DATE = "Date\\s*:\\s*(\\d+)/(\\d+)/(\\d+)"
+TIME = "[Heure|Hour]\\s*:\\s*(\\d+)[:hH](\\d+):(\\d+)"
+BATH = "Bottom Depth\\s*:\\s*(\\d*\\.?\\d+?)\\s*\\S*"
 
+[ctd.split]
+ETDD = 1
+PRES = 2
+DEPTH = 3
+TEMP = 4
+PSAL = 17
+```
+
+### Trajectory-like format
+
+```toml
+[colcor]
+separator = ","
+typeInstrument = "SBE21"
+instrumentNumber = "3199"
+
+[colcor.header]
+isHeader = "^#"
+isData = "PIFM,TSCOR"
+
+[colcor.format]
+TIME = "(\\d+):(\\d+):(\\d+)"
+DATE = "(\\d+)/(\\d+)/(\\d+)"
+LATITUDE = "([NS]),(\\d+),(\\d+\\.\\d+)"
+LONGITUDE = "([EW]),(\\d+),(\\d+\\.\\d+)"
+
+[colcor.split]
+SSJT = 18
+SSTP = 19
+SSPS = 21
+```
+
+## Validation and tests
+
+The repository contains tests that help document the expected configuration grammar in practice:
+
+- [tests/test_config.py](https://github.com/jgrelet/oceano2python/blob/master/tests/test_config.py)
+
+Recent versions of the code also validate some configuration errors earlier at runtime, for example:
+
+- missing `[global]`, `[cruise]`, or instrument sections
+- missing `[instrument.header]` or `[instrument.split]`
+- missing `split` entries for requested variables
+
+In practice, the configuration file is both:
+
+- a metadata file for outputs
+- a parsing grammar describing how to recognize headers and decode tabular data
+
+That second role is the most important one when adapting the software to a new instrument export format.

@@ -1,5 +1,43 @@
 By default, the program uses the configuration file config.toml.
 
+## Task shortcuts
+
+The project also provides a `Taskfile.yml` to simplify common commands.
+
+List the available tasks:
+
+``` bash
+task
+```
+
+Run the automated tests:
+
+``` bash
+task test
+```
+
+Run one example workflow:
+
+``` bash
+task ctd
+task xbt
+task ladcp
+task btl
+task rbr
+task mvp
+task colcor
+task casino
+task tsg
+```
+
+Run the full standard example set:
+
+``` bash
+task all
+```
+
+These shortcuts are only wrappers around `python oceano.py ...` commands. The actual parsing behavior still depends on the selected instrument and the TOML configuration file used for that dataset.
+
 ``` bash
 cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/CTD
 oceano.py data/cnv/dfr320*.cnv -c ../config.toml  -i CTD -k PRES DEPTH ETDD TEMP PSAL DENS SVEL DOX2 FLU2 FLU3 TUR3 NAVG

@@ -4,18 +4,14 @@ This program works on both Linux and Windows, but if you are on Windows, it is s
 
 You must install the following tools:
 
+- Visual Studio Code (<https://code.visualstudio.com/>)
 - Git (<https://git-scm.com/downloads>)
 - miniconda3 (<https://docs.conda.io/en/latest/miniconda.html>)
 
 ### For Windows
 
 - chocolatey (<https://chocolatey.org/install>) and install GNU Make package (<https://community.chocolatey.org/packages/make>)
-
-### Programing
-
-If you want to modify the source code, Visual Studio Code is a code tool for you:
-
-- Visual Studio Code (<https://code.visualstudio.com/>)
+- optionally install [Task](https://taskfile.dev/installation/) to use the `Taskfile.yml` shortcuts
 
 ## Installation from scratch with conda
 
@@ -24,7 +20,7 @@ The program works under Windows (terminal) or Git bash as well as under Linux. I
 ``` bash
 conda create -n oceano2python python=3.9
 conda activate oceano2python
-conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller 
+conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pysimplegui
 pip install julian notanorm
 ```
 
@@ -45,7 +41,7 @@ conda env create -f environment-windows.yml -n oceano2python
 Change the current working directory to the location where you want the cloned directory.
 
 ``` bash
-git clone https://github.com/jgrelet/oceano2python.git 
+git clone https://github.com/jgrelet/oceano2python.git
 ```
 
 ## Export your environment
@@ -64,22 +60,49 @@ For example, under Linux:
 ### Update your PATH in your ~/.profile
 
 ``` bash
- if [ -d "/mnt/c/git/Python/oceano2python" ] ; then
-    PATH="/mnt/c/git/Python/oceano2python:$PATH"
+if [ -d "/mnt/c/git/Python/oceano2python" ] ; then
+   PATH="/mnt/c/git/Python/oceano2python:$PATH"
 fi
 ```
 
 ### Add this line in your ~/.bashrc
 
 ``` bash
-export PYTHONPATH = /mnt/c/git/Python/oceano2python
+export PYTHONPATH=/mnt/c/git/Python/oceano2python
 ```
 
 and restart your shell.
 
 ## Build and run
 
-To build, run tests, build (compiled version), test examples (CTD/XBT), you can use make:
+To run tests, build the standalone executable, or launch the example workflows, you can use either `make` or `task`.
+
+### With task
+
+The repository includes a `Taskfile.yml`. You can list the available tasks with:
+
+``` bash
+task
+```
+
+Typical commands are:
+
+``` bash
+task test
+task ctd
+task xbt
+task ladcp
+task btl
+task tsg
+task casino
+task all
+```
+
+`task all` runs the standard set of example workflows defined for the repository.
+
+### With make
+
+If you prefer GNU Make, the historical commands are still available:
 
 ``` bash
 make test
@@ -90,6 +113,7 @@ make ladcp
 make btl
 make tsg
 make casino
+make ctd OPT=-g
 make ctd OPT=-d
 ```
 
