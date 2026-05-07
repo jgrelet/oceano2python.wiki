@@ -3,6 +3,11 @@ By default, the program uses the configuration file config.toml.
 ## Task shortcuts
 
 The project also provides a `Taskfile.yml` to simplify common commands.
+You can use either [`task`](https://taskfile.dev/) or `make` to run the common workflows.
+
+If `task` is not installed yet, see the official installation guide:
+
+- <https://taskfile.dev/installation/>
 
 List the available tasks:
 
@@ -35,6 +40,8 @@ Run the full standard example set:
 ``` bash
 task all
 ```
+
+If you prefer GNU Make, the equivalent workflow can also be run with `make`, as documented in the installation page.
 
 These shortcuts are only wrappers around `python oceano.py ...` commands. The actual parsing behavior still depends on the selected instrument and the TOML configuration file used for that dataset.
 
