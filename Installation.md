@@ -21,7 +21,7 @@ The program works under Windows (terminal) or Git bash as well as under Linux. I
 conda create -n oceano2python python=3.9
 conda activate oceano2python
 conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pysimplegui
-pip install julian notanorm
+pip install notanorm
 ```
 
 ## Installation based on an YAML environment file
@@ -122,3 +122,14 @@ or:
 ``` bash
 make all
 ```
+
+## Continuous integration and release builds
+
+The repository uses GitHub Actions for automated validation and binary builds.
+
+- `CI` runs the automated test suite and the standard example commands on Linux, Windows and macOS.
+- `Release` builds standalone PyInstaller binaries for the supported platforms when a version tag is pushed, and publishes the generated archives as workflow artifacts and release assets.
+
+Workflow runs can be inspected from the GitHub repository:
+
+- <https://github.com/jgrelet/oceano2python/actions>

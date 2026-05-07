@@ -10,6 +10,8 @@ All formats are "self-describing". This means that there is a header that descri
 
 Full backward compatibility is provided to access older NetCDF files and the use of numerous libraries via the C and Fortran APIs allows NetCDF files to be read and written in the most widely used languages: Python, R, Matlab, Golang, and others.
 
+The project is also validated automatically with GitHub Actions on Linux, Windows and macOS, and tagged releases can be used to generate standalone binaries.
+
 On ships or research vessels, it is very important to check and control in near real-time the quality of the data acquired in order to be able to act quickly in the event of a problem.
 
 For this, we have set up in recent years an information system called [CRDAP](https://forge.ird.fr/us191/crdap) for Cruise Repository for Data Acquisition and Processing. This repository allows you to create all the directories and scripts for processing data acquired at sea during an oceanographic cruise.
