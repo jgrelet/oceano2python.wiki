@@ -4,5 +4,6 @@ Until now, this task was performed by one Perl script per instrument, with an .i
 
 The generic Python oceano.py software aims to replace all the Perl scripts with a single generic program that extracts and converts data to one ASCII, ODV (Ocean Data View) and NetCDF file in a single pass. The description of the files and data to be extracted is described in a single configuration file in TOML format.
 
+To simplify the development and tuning of the TOML parser, the project also provides the `make_config_template` tool. From one or more sample ASCII files, it generates a commented TOML template with an initial description of the header, data layout and common metadata fields. This makes it easier to bootstrap a new instrument configuration and then refine the regular expressions used by `oceano.py`.
 
 

@@ -1,5 +1,7 @@
 By default, the program uses the configuration file config.toml.
 
+When starting a new configuration, `make_config_template` can help generate an initial commented TOML template from sample ASCII files before you fine-tune the parser settings manually.
+
 ## Task shortcuts
 
 The project also provides a `Taskfile.yml` to simplify common commands.

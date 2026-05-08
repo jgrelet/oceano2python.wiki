@@ -287,6 +287,8 @@ When creating or adjusting a TOML file, the most useful workflow is:
 6. Verify that every variable name exists in `code_roscop.csv`.
 7. Run a small command on one file first before launching a full workflow.
 
+To bootstrap this work, you can use `make_config_template`, which generates a commented TOML template from one or more sample ASCII files. It is especially useful to start a new instrument definition and to speed up the tuning of the regular expressions before refining the final parser configuration by hand.
+
 ## Typical examples
 
 ### CTD profile
