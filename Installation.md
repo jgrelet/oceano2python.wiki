@@ -10,7 +10,7 @@ You must install the following tools:
 
 ### For Windows
 
-- chocolatey (<https://chocolatey.org/install>) and install GNU Make package (<https://community.chocolatey.org/packages/make>)
+- [scoop](https://scoop.sh/) and install the GNU Make package
 - optionally install [Task](https://taskfile.dev/installation/) to use the `Taskfile.yml` shortcuts
 
 ## Installation from scratch with conda
