@@ -12,6 +12,8 @@ Full backward compatibility is provided to access older NetCDF files and the use
 
 The project is also validated automatically with GitHub Actions on Linux, Windows and macOS, and tagged releases can be used to generate standalone binaries.
 
+The generated NetCDF files can then be used directly by the companion project [Python-plots](https://github.com/jgrelet/Python-plots), which provides graphical outputs for the data processed by oceano2python. This tool can generate profiles, sections and scatter plots for instruments such as CTD, XBT, ADCP and TSG, making it easier to inspect and validate the scientific results visually.
+
 On ships or research vessels, it is very important to check and control in near real-time the quality of the data acquired in order to be able to act quickly in the event of a problem.
 
 For this, we have set up in recent years an information system called [CRDAP](https://forge.ird.fr/us191/crdap) for Cruise Repository for Data Acquisition and Processing. This repository allows you to create all the directories and scripts for processing data acquired at sea during an oceanographic cruise.
