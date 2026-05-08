@@ -166,7 +166,7 @@ julianOrigin = 1
 	PSAL = 17
 ```
 
-Configuration for Sipican file:
+Configuration for Sippican file:
 
 ```
 [xbt]

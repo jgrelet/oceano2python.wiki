@@ -2,6 +2,13 @@ By default, the program uses the configuration file config.toml.
 
 When starting a new configuration, `make_config_template` can help generate an initial commented TOML template from sample ASCII files before you fine-tune the parser settings manually.
 
+Typical usage:
+
+``` bash
+python make_config_template.py data/CTD/cnv/dfr29001.cnv -i CTD > draft-config.toml
+python make_config_template.py data/CASINO/20230305_101030_20230305_235900_AutoSave24h_piratafr33.csv -i CASINO -o draft-config.toml
+```
+
 ## Task shortcuts
 
 The project also provides a `Taskfile.yml` to simplify common commands.
@@ -35,6 +42,7 @@ task mvp
 task colcor
 task casino
 task tsg
+task casino-fr33
 ```
 
 Run the full standard example set:
@@ -58,51 +66,27 @@ oceano.py data/XBT*.edf -c ../config.toml -i XBT -k DEPTH TEMP SVEL
 cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/LADCP
 oceano.py profiles/*.lad -c ../config.toml -i LADCP -k DEPTH EWCT NSCT
 
-cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/THERMO
-oceano.py data/*.COLCOR -c ../config.toml -i TSG -k SSJT SSTP SSPS
+cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/TSG
+oceano.py data/COLCOR/*.COLCOR -c ../config.toml -i COLCOR -k SSJT SSTP SSPS
+oceano.py data/SEASAVE/*.cnv -c ../config.toml -i TSG -k ETDD LATITUDE LONGITUDE SSJT SSTP SSPS DENS SVEL
 
 cd /mnt/c/cruises/PIRATA/PIRATA-FR32/data-processing/CASINO
-oceano.py data/*.csv -c ../config.toml -i CASINO -k LATITUDE LONGITUDE BATH SSJT SSTP SSPS
+oceano.py data/*.csv -c ../config.toml -i CASINO -k LATITUDE LONGITUDE SSJT SSTP SSPS WMSP WDIR
 ```
 
-This program read multiple ASCII file, extract physical parameter following ROSCOP codification at the given column, fill arrays, write header file.
+This program reads one or more ASCII files, extracts the requested physical parameters using the ROSCOP codification, then writes ASCII, ODV and NetCDF outputs according to the selected configuration.
 
-``` bash
-$ python oceano.py -h
-usage: 
-python oceano.py data/CTD/cnv/dfr2900[1-3].cnv -i CTD -d
-python oceano.py data/CTD/cnv/dfr2900[1-3].cnv -i CTD -k PRES TEMP PSAL DOX2 DENS
-python oceano.py data/CTD/cnv/dfr29*.cnv -i CTD -d
-python oceano.py data/XBT/T7_0000*.EDF -i XBT -k DEPTH TEMP SVEL
-python oceano.py data/LADCP/*.lad -i LADCP -k DEPTH EWCT NSCT
-python oceano.py data/CTD/btl/fr290*.btl -i BTL -k BOTL PRES DEPTH ETDD TE01 TE02 PSA1 PSA2 DO11 DO12 DO21 DO22 FLU2        
+Main command-line options are:
 
-This program read multiple ASCII file, extract physical parameter following ROSCOP codification at the given column, fill   
-arrays, write header file
+- `-v`, `--version`: display version information
+- `-d`, `--debug`: enable debug logging
+- `-c`, `--config`: select the TOML configuration file, default `config.toml`
+- `-i`, `--instrument`: select the instrument type, for example `CTD`, `XBT`, `LADCP`, `RBR`, `MVP`, `COLCOR`, `TSG`, `CASINO`, `BTL`
+- `-r`, `--roscop`: override the ROSCOP CSV file path
+- `-k`, `--keys`: list the variables to extract
+- `--database`: save the intermediate sqlite3 database to `test.db` instead of using an in-memory database
 
-positional arguments:
-  files                 ASCII file(s) to parse
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -d, --debug           display debug informations
-  --demo [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}]
-                        specify the commande line for instrument, eg CTD, XBT, TSG, LADCP
-  -c CONFIG, --config CONFIG
-                        toml configuration file, (default: config.toml)
-  -i [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}], --instrument [{CTD,XBT,LADCP,RBR,COLCOR,TSG,CASINO,BTL}]
-                        specify the instrument that produce files, eg CTD, XBT, TSG, LADCP
-  -r [ROSCOP], --roscop [ROSCOP]
-                        specify location and ROSCOP file name, (default: C:\git\Python\oceano2python/code_roscop.csv)       
-  -k KEYS [KEYS ...], --keys KEYS [KEYS ...]
-                        display dictionary for key(s), (default: None)
-  --database            save sqlite3 database in test.db instead of memory
-
-J. Grelet IRD US191 - March 2019 / Feb 2020
-
-  ```
-
-The user must describe in the TOML configuration file the metadata and the structure of the files to be read, see [tests/test.toml](https://github.com/jgrelet/oceano2python/blob/master/tests/test.toml)
+The user must describe in the TOML configuration file the metadata and the structure of the files to be read. The main reference examples are the repository files [config.toml](https://github.com/jgrelet/oceano2python/blob/master/config.toml) and [FR33-config.toml](https://github.com/jgrelet/oceano2python/blob/master/FR33-config.toml).
 
 ## CTD:
 
@@ -204,10 +188,10 @@ Writing variable : FLU2
 done...
 ```
 
-## TSG:
+## COLCOR / TSG:
 
 ```
-$ python oceano.py data/TSG/COLCOR/*.COLCOR -i TSG -k SSJT SSTP SSPS
+$ python oceano.py data/TSG/COLCOR/*.COLCOR -i COLCOR -k SSJT SSTP SSPS
 TRAJECTORY
 processing...
 Reading file: data/TSG/COLCOR/20190301-103803-TS_COLCOR.COLCOR

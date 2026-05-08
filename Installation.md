@@ -1,6 +1,6 @@
 This program works on both Linux and Windows, but if you are on Windows, it is strongly recommended that you install [WSL](https://us191.ird.fr/spip.php?article77) (Windows Subsystem for Linux) and [CRDAP](https://forge.ird.fr/us191/crdap) (Cruise Repository for Data Acquisition and Processing) in order to be able to use the aliases defined in the cruise initialization file, which is located in local/etc/skel.
 
-## Prequisites
+## Prerequisites
 
 You must install the following tools:
 
@@ -93,8 +93,12 @@ task ctd
 task xbt
 task ladcp
 task btl
+task rbr
+task mvp
+task colcor
 task tsg
 task casino
+task casino-fr33
 task all
 ```
 
@@ -111,6 +115,9 @@ make ctd
 make xbt
 make ladcp
 make btl
+make rbr
+make mvp
+make colcor
 make tsg
 make casino
 make ctd OPT=-g

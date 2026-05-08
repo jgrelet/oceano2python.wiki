@@ -5,7 +5,7 @@ The first line defines the name of the attribute and the second the type (string
 
 ![image](https://user-images.githubusercontent.com/1359799/174770595-5242c697-bc28-4da0-833e-528e36cd86f9.png)
 
-To save the file in CSV format, you just need to "Save as" in CSV format with separator ";" then copy the file either in the main directory or in a specific directory using oceano.py with the -c option (usually to define specific values for the FillValue.
+To save the file in CSV format, you just need to "Save as" in CSV format with separator ";" then copy the file either in the main directory or in a specific directory. If needed, you can tell `oceano.py` to use another ROSCOP file with the `-r` option.
 
 ![image](https://user-images.githubusercontent.com/1359799/174771923-e23ed995-40a2-46e6-a664-ceac2c7efa90.png)
 
