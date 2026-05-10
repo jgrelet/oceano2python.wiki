@@ -18,9 +18,9 @@ You must install the following tools:
 The program works under Windows (terminal) or Git bash as well as under Linux. It is recommended to install miniconda and to create a virtual environment oceano2python.
 
 ``` bash
-conda create -n oceano2python python=3.9
+conda create -n oceano2python python=3.11
 conda activate oceano2python
-conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pysimplegui
+conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pyside6
 pip install notanorm
 ```
 
