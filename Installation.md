@@ -13,28 +13,23 @@ You must install the following tools:
 - [scoop](https://scoop.sh/) and install the GNU Make package
 - optionally install [Task](https://taskfile.dev/installation/) to use the `Taskfile.yml` shortcuts
 
-## Installation from scratch with conda
+## Create the environment
 
-The program works under Windows (terminal) or Git bash as well as under Linux. It is recommended to install miniconda and to create a virtual environment oceano2python.
+Create virtual env with conda, ex:
 
-``` bash
-conda create -n oceano2python python=3.11
-conda activate oceano2python
-conda install -c conda-forge netCDF4 toml matplotlib xarray seawater PyInstaller pyside6
-pip install notanorm
+```bash
+conda create -n mambaenv -c conda-forge mamba python=3.11
+conda activate mambaenv
 ```
 
-## Installation based on an YAML environment file
+Next, use mamba instead conda to create working environments pyside6 from environment.yml file and use it:
 
-``` bash
-conda env create -f environment.yml -n <new_env_name>
+```bash
+mamba env create -f environment.yml
+conda activate pyside6
 ```
 
-example:
-
-``` bash
-conda env create -f environment-windows.yml -n oceano2python
-```
+The single environment.yml file is intended to work on both Windows and Linux.
 
 ## Clone the project
 
